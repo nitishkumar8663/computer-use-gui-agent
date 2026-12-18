@@ -1,0 +1,30 @@
+{"index": 0, "action": "goto", "status": "ok", "ms": 538.2, "detail": {"url": "http://127.0.0.1:45053/test_page.html", "title": "GUI Agent Test Page"}}
+{"index": 1, "action": "screenshot", "status": "ok", "ms": 19.8, "detail": {"name": "before", "bytes": 23941, "sha256": "0dcfd05c8341934b"}}
+{"index": 2, "action": "find", "status": "ok", "ms": 4.6, "detail": {"found": "<input role=textbox path=body:nth-of-type(1) > input:nth-of-type(1)>", "as": "name_field"}}
+{"index": 3, "action": "type", "status": "ok", "ms": 120.0, "detail": {"typed_into": "<input role=textbox path=body:nth-of-type(1) > input:nth-of-type(1)>", "chars": 12}}
+{"index": 4, "action": "find", "status": "ok", "ms": 2.3, "detail": {"found": "<button role=button text='Show details' path=body:nth-of-type(1) > button:nth-of-type(1)>", "as": "show_btn"}}
+{"index": 5, "action": "click", "status": "ok", "ms": 11.4, "detail": {"clicked": {"x": 111.0, "y": 228.2, "element": "<button role=button text='Show details' path=body:nth-of-type(1) > button:nth-of-type(1)>", "checks": ["rect stable {'x': 40.0, 'y': 205.75, 'width': 142.0625, 'height': 45.0}", "elementFromPoint ok: button 'body:nth-of-type(1) > button:nth-of-type(1)'"]}, "expect": {"verified": "<div role=region text='Details for Ada Lovelace' path=body:nth-of-type(1) > div:nth-of-type(1)>"}}}
+{"index": 6, "action": "wait_for", "status": "ok", "ms": 2.1, "detail": {"found": "<p text='Details visible.' path=body:nth-of-type(1) > p:nth-of-type(2)>", "waited_ms": 2}}
+{"index": 7, "action": "verify", "status": "ok", "ms": 1.9, "detail": {"verified_text": "Details for Ada Lovelace"}}
+{"index": 8, "action": "screenshot", "status": "ok", "ms": 41.5, "detail": {"name": "after", "bytes": 28415, "sha256": "8dcb12a94a043bbd"}}
+{"index": 9, "action": "diff", "status": "ok", "ms": 1063.2, "detail": {"diff": {"changed_pixels": 90216, "total_pixels": 1024000, "changed_ratio": 0.088102, "bbox": [40, 162, 1239, 389], "hash_distance": 12, "changed": true}, "expect": "changed"}}
+{"index": 0, "action": "goto", "status": "ok", "ms": 535.3, "detail": {"url": "http://127.0.0.1:43103/test_page.html", "title": "GUI Agent Test Page"}}
+{"index": 1, "action": "screenshot", "status": "ok", "ms": 47.2, "detail": {"name": "before", "bytes": 23941, "sha256": "0dcfd05c8341934b"}}
+{"index": 2, "action": "find", "status": "ok", "ms": 6.9, "detail": {"found": "<input role=textbox path=body:nth-of-type(1) > input:nth-of-type(1)>", "as": "name_field"}}
+{"index": 3, "action": "type", "status": "ok", "ms": 136.7, "detail": {"typed_into": "<input role=textbox path=body:nth-of-type(1) > input:nth-of-type(1)>", "chars": 12}}
+{"index": 4, "action": "find", "status": "ok", "ms": 4.2, "detail": {"found": "<button role=button text='Show details' path=body:nth-of-type(1) > button:nth-of-type(1)>", "as": "show_btn"}}
+{"index": 5, "action": "click", "status": "ok", "ms": 21.0, "detail": {"clicked": {"x": 111.0, "y": 228.2, "element": "<button role=button text='Show details' path=body:nth-of-type(1) > button:nth-of-type(1)>", "checks": ["rect stable {'x': 40.0, 'y': 205.75, 'width': 142.0625, 'height': 45.0}", "elementFromPoint ok: button 'body:nth-of-type(1) > button:nth-of-type(1)'"]}, "expect": {"verified": "<div role=region text='Details for Ada Lovelace' path=body:nth-of-type(1) > div:nth-of-type(1)>"}}}
+{"index": 6, "action": "wait_for", "status": "ok", "ms": 3.4, "detail": {"found": "<p text='Details visible.' path=body:nth-of-type(1) > p:nth-of-type(2)>", "waited_ms": 3}}
+{"index": 7, "action": "verify", "status": "ok", "ms": 3.0, "detail": {"verified_text": "Details for Ada Lovelace"}}
+{"index": 8, "action": "screenshot", "status": "ok", "ms": 43.0, "detail": {"name": "after", "bytes": 28415, "sha256": "8dcb12a94a043bbd"}}
+{"index": 9, "action": "diff", "status": "ok", "ms": 1090.1, "detail": {"diff": {"changed_pixels": 90216, "total_pixels": 1024000, "changed_ratio": 0.088102, "bbox": [40, 162, 1239, 389], "hash_distance": 12, "changed": true}, "expect": "changed"}}
+{"index": 0, "action": "goto", "status": "ok", "ms": 522.2, "detail": {"url": "http://127.0.0.1:44415/test_page.html", "title": "GUI Agent Test Page"}}
+{"index": 1, "action": "screenshot", "status": "ok", "ms": 27.5, "detail": {"name": "before", "bytes": 23450, "sha256": "f5ebd26bb0a23dff"}}
+{"index": 2, "action": "find", "status": "ok", "ms": 4.6, "detail": {"found": "<input role=textbox path=body:nth-of-type(1) > input:nth-of-type(1)>", "as": "name_field"}}
+{"index": 3, "action": "type", "status": "ok", "ms": 123.1, "detail": {"typed_into": "<input role=textbox path=body:nth-of-type(1) > input:nth-of-type(1)>", "chars": 12}}
+{"index": 4, "action": "find", "status": "ok", "ms": 2.2, "detail": {"found": "<button role=button text='Show details' path=body:nth-of-type(1) > button:nth-of-type(1)>", "as": "show_btn"}}
+{"index": 5, "action": "click", "status": "ok", "ms": 12.5, "detail": {"clicked": {"x": 111.0, "y": 228.2, "element": "<button role=button text='Show details' path=body:nth-of-type(1) > button:nth-of-type(1)>", "checks": ["rect stable {'x': 40.0, 'y': 205.75, 'width': 142.0625, 'height': 45.0}", "elementFromPoint ok: button 'body:nth-of-type(1) > button:nth-of-type(1)'"]}, "expect": {"verified": "<div role=region text='Details for Ada Lovelace' path=body:nth-of-type(1) > div:nth-of-type(1)>"}}}
+{"index": 6, "action": "wait_for", "status": "ok", "ms": 2.0, "detail": {"found": "<p text='Details visible.' path=body:nth-of-type(1) > p:nth-of-type(2)>", "waited_ms": 2}}
+{"index": 7, "action": "verify", "status": "ok", "ms": 1.8, "detail": {"verified_text": "Details for Ada Lovelace"}}
+{"index": 8, "action": "screenshot", "status": "ok", "ms": 53.6, "detail": {"name": "after", "bytes": 27925, "sha256": "c4dfd60a03cacc70"}}
+{"index": 9, "action": "diff", "status": "ok", "ms": 1068.3, "detail": {"diff": {"changed_pixels": 90216, "total_pixels": 1024000, "changed_ratio": 0.088102, "bbox": [40, 162, 1239, 389], "hash_distance": 12, "changed": true}, "expect": "changed"}}

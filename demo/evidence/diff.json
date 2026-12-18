@@ -1,0 +1,13 @@
+{
+  "changed_pixels": 90216,
+  "total_pixels": 1024000,
+  "changed_ratio": 0.088102,
+  "bbox": [
+    40,
+    162,
+    1239,
+    389
+  ],
+  "hash_distance": 12,
+  "changed": true
+}

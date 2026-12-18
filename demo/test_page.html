@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GUI Agent Test Page</title>
+<style>
+  body { font-family: sans-serif; margin: 40px; background: #ffffff; color: #111; }
+  h1 { font-size: 28px; }
+  label { display: block; margin: 16px 0 6px; }
+  input { font-size: 18px; padding: 8px; width: 320px; }
+  button { font-size: 18px; padding: 10px 18px; margin: 16px 8px 0 0; cursor: pointer; }
+  #status { margin-top: 20px; font-size: 18px; }
+  #details { display: none; margin-top: 24px; padding: 24px;
+             background: #1a73e8; color: #fff; font-size: 22px; }
+  #details.visible { display: block; }
+</style>
+</head>
+<body>
+  <h1>GUI Agent Test Page</h1>
+  <p id="intro">A local page with no API - the agent drives it through the GUI.</p>
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" placeholder="Type your name"
+         aria-label="Name" autocomplete="off">
+  <br>
+  <button id="show-btn" type="button">Show details</button>
+  <button id="reset-btn" type="button">Reset</button>
+  <p id="status">Details hidden.</p>
+  <div id="details" role="region" aria-label="Details panel"></div>
+  <script>
+    document.getElementById('show-btn').addEventListener('click', () => {
+      const name = document.getElementById('name').value || 'stranger';
+      const panel = document.getElementById('details');
+      panel.textContent = 'Details for ' + name;
+      panel.classList.add('visible');
+      document.getElementById('status').textContent = 'Details visible.';
+    });
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      const panel = document.getElementById('details');
+      panel.classList.remove('visible');
+      panel.textContent = '';
+      document.getElementById('status').textContent = 'Details hidden.';
+    });
+  </script>
+</body>
+</html>

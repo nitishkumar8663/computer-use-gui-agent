@@ -1,0 +1,11 @@
+run demo: completed
+  [0] goto: ok (522ms) {"url": "http://127.0.0.1:44415/test_page.html", "title": "GUI Agent Test Page"}
+  [1] screenshot: ok (27ms) {"name": "before", "bytes": 23450, "sha256": "f5ebd26bb0a23dff"}
+  [2] find: ok (5ms) {"found": "<input role=textbox path=body:nth-of-type(1) > input:nth-of-type(1)>", "as": "name_field"}
+  [3] type: ok (123ms) {"typed_into": "<input role=textbox path=body:nth-of-type(1) > input:nth-of-type(1)>", "chars": 12}
+  [4] find: ok (2ms) {"found": "<button role=button text='Show details' path=body:nth-of-type(1) > button:nth-of-type(1)>", "as": "show_btn"}
+  [5] click: ok (12ms) {"clicked": {"x": 111.0, "y": 228.2, "element": "<button role=button text='Show details' path=body:nth-of-type(1) > button:nth-of-type(1)>", "checks": ["rect stable {'x': 40.0, 'y': 205.75, 'width': 142.0625, 'height': 45.0}", "elementFromPoint ok: button 'body:nth-of-type(1) > button:nth-of-type(1)'"]}, "expect": {"verified": "<div role=region text='Details for Ada Lovelace' path=body:nth-of-type(1) > div:nth-of-type(1)>"}}
+  [6] wait_for: ok (2ms) {"found": "<p text='Details visible.' path=body:nth-of-type(1) > p:nth-of-type(2)>", "waited_ms": 2}
+  [7] verify: ok (2ms) {"verified_text": "Details for Ada Lovelace"}
+  [8] screenshot: ok (54ms) {"name": "after", "bytes": 27925, "sha256": "c4dfd60a03cacc70"}
+  [9] diff: ok (1068ms) {"diff": {"changed_pixels": 90216, "total_pixels": 1024000, "changed_ratio": 0.088102, "bbox": [40, 162, 1239, 389], "hash_distance": 12, "changed": true}, "expect": "changed"}

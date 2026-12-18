@@ -1,0 +1,6173 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "count": 11,
+        "title": "Test",
+        "url": "http://x/test"
+      },
+      "id": "dev-dom-01-meta",
+      "input": {
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "meta",
+        "url": "http://x/test"
+      },
+      "kind": "dom",
+      "notes": "from_html: title, url and element count for fixture A.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": [
+          {
+            "disabled": false,
+            "name": "",
+            "path": "html > body:nth-of-type(1) > button:nth-of-type(1)",
+            "role": "button",
+            "tag": "button",
+            "text": "Save"
+          },
+          {
+            "disabled": false,
+            "name": "",
+            "path": "html > body:nth-of-type(1) > button:nth-of-type(2)",
+            "role": "button",
+            "tag": "button",
+            "text": "Save changes"
+          },
+          {
+            "disabled": false,
+            "name": "",
+            "path": "html > body:nth-of-type(1) > a:nth-of-type(1)",
+            "role": "link",
+            "tag": "a",
+            "text": "Save as"
+          },
+          {
+            "disabled": true,
+            "name": "",
+            "path": "html > body:nth-of-type(1) > button:nth-of-type(3)",
+            "role": "button",
+            "tag": "button",
+            "text": "Save draft"
+          }
+        ]
+      },
+      "id": "dev-dom-02-find-exact",
+      "input": {
+        "criteria": {
+          "text": "Save"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find"
+      },
+      "kind": "dom",
+      "notes": "Exact text first, then prefix matches in document order, disabled last.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": [
+          {
+            "disabled": false,
+            "name": "",
+            "path": "html > body:nth-of-type(1) > button:nth-of-type(1)",
+            "role": "button",
+            "tag": "button",
+            "text": "Save"
+          },
+          {
+            "disabled": false,
+            "name": "",
+            "path": "html > body:nth-of-type(1) > button:nth-of-type(2)",
+            "role": "button",
+            "tag": "button",
+            "text": "Save changes"
+          },
+          {
+            "disabled": true,
+            "name": "",
+            "path": "html > body:nth-of-type(1) > button:nth-of-type(3)",
+            "role": "button",
+            "tag": "button",
+            "text": "Save draft"
+          }
+        ]
+      },
+      "id": "dev-dom-03-find-role-text",
+      "input": {
+        "criteria": {
+          "role": "button",
+          "text": "Save"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find"
+      },
+      "kind": "dom",
+      "notes": "Role filter drops the link; ranking as above.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": [
+          {
+            "disabled": false,
+            "name": "",
+            "path": "html > body:nth-of-type(1) > button:nth-of-type(2)",
+            "role": "button",
+            "tag": "button",
+            "text": "Save changes"
+          }
+        ]
+      },
+      "id": "dev-dom-04-find-exact-changes",
+      "input": {
+        "criteria": {
+          "text": "Save changes"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find"
+      },
+      "kind": "dom",
+      "notes": "Exact match only: 'Save' does not contain 'Save changes'.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": [
+          {
+            "disabled": false,
+            "name": "",
+            "path": "html > body:nth-of-type(1) > button:nth-of-type(1)",
+            "role": "button",
+            "tag": "button",
+            "text": "Hello World"
+          }
+        ]
+      },
+      "id": "dev-dom-05-find-case-insensitive",
+      "input": {
+        "criteria": {
+          "text": "hello world"
+        },
+        "html": "<html><body><button>Hello World</button><button>Goodbye</button></body></html>",
+        "op": "find"
+      },
+      "kind": "dom",
+      "notes": "Text matching is case-insensitive.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": [
+          {
+            "disabled": true,
+            "name": "",
+            "path": "html > body:nth-of-type(1) > button:nth-of-type(3)",
+            "role": "button",
+            "tag": "button",
+            "text": "Save draft"
+          }
+        ]
+      },
+      "id": "dev-dom-06-find-disabled-only-match",
+      "input": {
+        "criteria": {
+          "text": "draft"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find"
+      },
+      "kind": "dom",
+      "notes": "A disabled element is still found when it is the only match.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": [
+          {
+            "disabled": false,
+            "name": "Full name",
+            "path": "html > body:nth-of-type(1) > input:nth-of-type(1)",
+            "role": "textbox",
+            "tag": "input",
+            "text": ""
+          }
+        ]
+      },
+      "id": "dev-dom-07-find-textbox",
+      "input": {
+        "criteria": {
+          "role": "textbox"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find"
+      },
+      "kind": "dom",
+      "notes": "Input type text has implicit role textbox.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": [
+          {
+            "disabled": false,
+            "name": "Full name",
+            "path": "html > body:nth-of-type(1) > input:nth-of-type(1)",
+            "role": "textbox",
+            "tag": "input",
+            "text": ""
+          }
+        ]
+      },
+      "id": "dev-dom-08-find-name-exact",
+      "input": {
+        "criteria": {
+          "name": "Full name"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find"
+      },
+      "kind": "dom",
+      "notes": "Name matches aria-label exactly.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": [
+          {
+            "disabled": false,
+            "name": "Full name",
+            "path": "html > body:nth-of-type(1) > input:nth-of-type(1)",
+            "role": "textbox",
+            "tag": "input",
+            "text": ""
+          }
+        ]
+      },
+      "id": "dev-dom-09-find-name-contains",
+      "input": {
+        "criteria": {
+          "name": "Name"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find"
+      },
+      "kind": "dom",
+      "notes": "Name matches as a substring of 'Full name'.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": []
+      },
+      "id": "dev-dom-10-find-hidden-excluded",
+      "input": {
+        "criteria": {
+          "text": "Hidden save"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find",
+        "visible_only": true
+      },
+      "kind": "dom",
+      "notes": "display:none element excluded by default.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": [
+          {
+            "disabled": false,
+            "name": "",
+            "path": "html > body:nth-of-type(1) > button:nth-of-type(4)",
+            "role": "button",
+            "tag": "button",
+            "text": "Hidden save"
+          }
+        ]
+      },
+      "id": "dev-dom-11-find-hidden-included",
+      "input": {
+        "criteria": {
+          "text": "Hidden save"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find",
+        "visible_only": false
+      },
+      "kind": "dom",
+      "notes": "visible_only=False finds the hidden button.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": [
+          {
+            "disabled": false,
+            "name": "Full name",
+            "path": "html > body:nth-of-type(1) > input:nth-of-type(1)",
+            "role": "textbox",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "disabled": false,
+            "name": "Subscribe",
+            "path": "html > body:nth-of-type(1) > input:nth-of-type(2)",
+            "role": "checkbox",
+            "tag": "input",
+            "text": ""
+          }
+        ]
+      },
+      "id": "dev-dom-12-find-tag-input",
+      "input": {
+        "criteria": {
+          "tag": "input"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find"
+      },
+      "kind": "dom",
+      "notes": "Tag filter, document order on a score tie.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "matches": [
+          {
+            "disabled": false,
+            "name": "Subscribe",
+            "path": "html > body:nth-of-type(1) > input:nth-of-type(2)",
+            "role": "checkbox",
+            "tag": "input",
+            "text": ""
+          }
+        ]
+      },
+      "id": "dev-dom-13-find-checkbox",
+      "input": {
+        "criteria": {
+          "role": "checkbox"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find"
+      },
+      "kind": "dom",
+      "notes": "Input type checkbox has implicit role checkbox.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "ElementNotFoundError"
+      },
+      "id": "dev-dom-14-find-one-subscribe-missing",
+      "input": {
+        "criteria": {
+          "text": "Subscribe"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find_one"
+      },
+      "kind": "dom",
+      "notes": "aria-label is a name, not text: no element text says Subscribe.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "criteria": {
+          "role": "button",
+          "text": "Nope"
+        },
+        "error": "ElementNotFoundError"
+      },
+      "id": "dev-dom-15-find-one-missing-criteria",
+      "input": {
+        "criteria": {
+          "role": "button",
+          "text": "Nope"
+        },
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "find_one"
+      },
+      "kind": "dom",
+      "notes": "find_one raises with the criteria attached.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "Hidden save": false,
+        "Save changes": true,
+        "banana": false
+      },
+      "id": "dev-dom-16-text-present",
+      "input": {
+        "checks": [
+          "Save changes",
+          "banana",
+          "Hidden save"
+        ],
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "text_present"
+      },
+      "kind": "dom",
+      "notes": "text_present is substring, visible-only, case-insensitive.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "found": [
+          "Save",
+          null
+        ]
+      },
+      "id": "dev-dom-17-by-path",
+      "input": {
+        "html": "<html><head><title>Test</title></head><body>\n<button>Save</button>\n<button>Save changes</button>\n<button disabled>Save draft</button>\n<a href=\"/x\">Save as</a>\n<input type=\"text\" placeholder=\"Name\" aria-label=\"Full name\">\n<input type=\"checkbox\" aria-label=\"Subscribe\">\n<button style=\"display:none\">Hidden save</button>\n</body></html>",
+        "op": "by_path",
+        "paths": [
+          "html > body:nth-of-type(1) > button:nth-of-type(1)",
+          "body > nope"
+        ]
+      },
+      "kind": "dom",
+      "notes": "by_path returns the element text or None.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "inputs": 1,
+        "secret_present": false
+      },
+      "id": "dev-dom-18-hidden-input",
+      "input": {
+        "html": "<input id=\"secret\" type=\"hidden\" value=\"nope\"><input id=\"shown\" type=\"text\">",
+        "op": "hidden_input"
+      },
+      "kind": "dom",
+      "notes": "type=hidden inputs are not GUI elements.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "values": [
+          "hello",
+          ""
+        ]
+      },
+      "id": "dev-dom-19-value",
+      "input": {
+        "html": "<input type=\"text\" value=\"hello\"><input type=\"text\">",
+        "op": "values"
+      },
+      "kind": "dom",
+      "notes": "Input value comes from the attribute; absent means empty.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "ValueError"
+      },
+      "id": "dev-dom-20-centre-no-rect",
+      "input": {
+        "html": "<button>X</button>",
+        "op": "centre_error"
+      },
+      "kind": "dom",
+      "notes": "An element from raw HTML has no bounding box to click.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "roles": [
+          [
+            "html",
+            null
+          ],
+          [
+            "head",
+            null
+          ],
+          [
+            "title",
+            null
+          ],
+          [
+            "body",
+            null
+          ],
+          [
+            "nav",
+            "navigation"
+          ],
+          [
+            "a",
+            "link"
+          ],
+          [
+            "h1",
+            "heading"
+          ],
+          [
+            "input",
+            "button"
+          ],
+          [
+            "input",
+            "checkbox"
+          ],
+          [
+            "select",
+            "combobox"
+          ],
+          [
+            "option",
+            null
+          ],
+          [
+            "textarea",
+            "textbox"
+          ],
+          [
+            "img",
+            "img"
+          ],
+          [
+            "ul",
+            "list"
+          ],
+          [
+            "li",
+            "listitem"
+          ],
+          [
+            "table",
+            "table"
+          ],
+          [
+            "form",
+            "form"
+          ],
+          [
+            "main",
+            "main"
+          ],
+          [
+            "header",
+            "banner"
+          ],
+          [
+            "footer",
+            "contentinfo"
+          ]
+        ]
+      },
+      "id": "hold-dom-01-roles",
+      "input": {
+        "html": "<html><head><title>T</title></head><body><nav><a href=\"#\">x</a></nav><h1>H</h1><input type=\"submit\" value=\"Go\"><input type=\"checkbox\"><select><option>o</option></select><textarea></textarea><img src=\"x.png\"><ul><li>i</li></ul><table></table><form></form><main></main><header></header><footer></footer></body></html>",
+        "op": "roles"
+      },
+      "kind": "dom",
+      "notes": "Implicit ARIA roles for every tag the agent clicks and types in.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "names": [
+          "A",
+          "B",
+          "c",
+          "d",
+          ""
+        ]
+      },
+      "id": "hold-dom-02-name-precedence",
+      "input": {
+        "html": "<input type=\"text\" aria-label=\"A\" placeholder=\"B\" id=\"c\" name=\"d\">\n<input type=\"text\" placeholder=\"B\" id=\"c\" name=\"d\">\n<input type=\"text\" id=\"c\" name=\"d\">\n<input type=\"text\" name=\"d\">\n<input type=\"text\">",
+        "op": "names"
+      },
+      "kind": "dom",
+      "notes": "Accessible name: aria-label, then placeholder, then id, then name.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "disabled": [
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      "id": "hold-dom-03-disabled-semantics",
+      "input": {
+        "html": "<button disabled>A</button><button disabled=\"false\">B</button><button disabled=\"true\">C</button><button disabled=\"0\">D</button><button disabled=\"\">E</button>",
+        "op": "disabled"
+      },
+      "kind": "dom",
+      "notes": "Bare disabled means disabled; 'false' and '0' and '' do not.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "area": 4000.0,
+        "centre": [
+          60.0,
+          40.0
+        ]
+      },
+      "id": "hold-dom-04-cdp-centre-area",
+      "input": {
+        "elements": [
+          {
+            "attrs": {
+              "id": "go"
+            },
+            "path": "body > button:nth-of-type(1)",
+            "rect": {
+              "height": 40,
+              "width": 100,
+              "x": 10,
+              "y": 20
+            },
+            "role": "button",
+            "tag": "button",
+            "text": "Go",
+            "visible": true
+          }
+        ],
+        "op": "rect"
+      },
+      "kind": "dom",
+      "notes": "CDP snapshot: centre is the click point, area is width x height.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "first_path": "body > button:nth-of-type(2)"
+      },
+      "id": "hold-dom-05-area-tiebreak",
+      "input": {
+        "criteria": {
+          "role": "button",
+          "text": "Go"
+        },
+        "elements": [
+          {
+            "attrs": {},
+            "path": "body > button:nth-of-type(1)",
+            "rect": {
+              "height": 40,
+              "width": 100,
+              "x": 0,
+              "y": 0
+            },
+            "role": "button",
+            "tag": "button",
+            "text": "Go",
+            "visible": true
+          },
+          {
+            "attrs": {},
+            "path": "body > button:nth-of-type(2)",
+            "rect": {
+              "height": 40,
+              "width": 50,
+              "x": 0,
+              "y": 0
+            },
+            "role": "button",
+            "tag": "button",
+            "text": "Go",
+            "visible": true
+          }
+        ],
+        "op": "find",
+        "source": "cdp"
+      },
+      "kind": "dom",
+      "notes": "On a score tie the smaller area wins.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "moved": [
+          false,
+          true,
+          true
+        ]
+      },
+      "id": "hold-dom-06-moved-from",
+      "input": {
+        "op": "moved",
+        "others": [
+          [
+            12,
+            20,
+            100,
+            40
+          ],
+          [
+            12.5,
+            20,
+            100,
+            40
+          ],
+          [
+            10,
+            20,
+            103,
+            40
+          ]
+        ],
+        "rect": [
+          10,
+          20,
+          100,
+          40
+        ]
+      },
+      "kind": "dom",
+      "notes": "Moved means any edge moved by more than 2px; exactly 2px is not.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "centre": [
+          60.0,
+          40.0
+        ]
+      },
+      "id": "dev-click-01-centre",
+      "input": {
+        "op": "centre",
+        "rect": [
+          10,
+          20,
+          100,
+          40
+        ]
+      },
+      "kind": "click",
+      "notes": "Click point is the centre of the bounding box.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "plan": {
+          "checks": 2,
+          "x": 120.0,
+          "y": 225.0
+        }
+      },
+      "id": "dev-click-02-verify-happy",
+      "input": {
+        "op": "verify",
+        "target": {
+          "role": "button",
+          "text": "Show details"
+        }
+      },
+      "kind": "click",
+      "notes": "Show details rect (40,200,160,50) centres at (120, 225); rect-stable and elementFromPoint checks both pass.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "clicks": [
+          [
+            120.0,
+            225.0
+          ]
+        ],
+        "panel_visible": true,
+        "plan": {
+          "checks": 2,
+          "x": 120.0,
+          "y": 225.0
+        }
+      },
+      "id": "dev-click-03-click-element",
+      "input": {
+        "op": "click",
+        "target": {
+          "role": "button",
+          "text": "Show details"
+        }
+      },
+      "kind": "click",
+      "notes": "A real mouse click lands and the fake page reacts: panel visible.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "plan": {
+          "checks": 2,
+          "x": 122.0,
+          "y": 225.0
+        }
+      },
+      "id": "dev-click-04-moved-2px-ok",
+      "input": {
+        "op": "verify",
+        "setup": {
+          "move": [
+            "body > button:nth-of-type(1)",
+            2,
+            0
+          ]
+        },
+        "target": {
+          "role": "button",
+          "text": "Show details"
+        }
+      },
+      "kind": "click",
+      "notes": "A 2px drift is within tolerance; the plan uses the new centre.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "ElementNotFoundError",
+        "message_contains": "vanished"
+      },
+      "id": "dev-click-05-removed",
+      "input": {
+        "op": "verify",
+        "setup": {
+          "remove": [
+            "body > button:nth-of-type(1)"
+          ]
+        },
+        "target": {
+          "role": "button",
+          "text": "Show details"
+        }
+      },
+      "kind": "click",
+      "notes": "An element that vanished before the click is not clicked.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "StaleElementError",
+        "message_contains": "no bounding box"
+      },
+      "id": "dev-click-06-no-rect",
+      "input": {
+        "criteria": {
+          "role": "button",
+          "text": "Show details"
+        },
+        "html": "<button>Show details</button>",
+        "op": "verify_element"
+      },
+      "kind": "click",
+      "notes": "An element from raw HTML cannot be clicked: no geometry.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "StaleElementError",
+        "message_contains": "no element path"
+      },
+      "id": "dev-click-07-no-path",
+      "input": {
+        "element": {
+          "attrs": {},
+          "path": "",
+          "rect": [
+            40,
+            200,
+            160,
+            50
+          ],
+          "role": "button",
+          "tag": "button",
+          "text": "X"
+        },
+        "op": "verify_element"
+      },
+      "kind": "click",
+      "notes": "Without a path the element cannot be re-queried.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "plan": {
+          "checks": 2,
+          "element": "<button role=button text='Show details' path=body > button:nth-of-type(1)>",
+          "x": 120.0,
+          "y": 225.0
+        }
+      },
+      "id": "dev-click-08-plan-dict",
+      "input": {
+        "op": "plan_dict",
+        "target": {
+          "role": "button",
+          "text": "Show details"
+        }
+      },
+      "kind": "click",
+      "notes": "ClickPlan serialises with rounded coordinates and the element description.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "ElementNotFoundError",
+        "message_contains": "vanished"
+      },
+      "id": "dev-click-09-stub-requery-none",
+      "input": {
+        "element": {
+          "attrs": {},
+          "path": "body > button:nth-of-type(1)",
+          "rect": [
+            40,
+            200,
+            160,
+            50
+          ],
+          "role": "button",
+          "tag": "button",
+          "text": "X"
+        },
+        "op": "verify_stub",
+        "probe": {
+          "path": "body > button:nth-of-type(1)",
+          "tag": "button",
+          "text": "X"
+        },
+        "requery": null
+      },
+      "kind": "click",
+      "notes": "Requery returning None means the element is gone.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "StaleElementError",
+        "message_contains": "moved"
+      },
+      "id": "hold-click-01-moved-3px-stale",
+      "input": {
+        "op": "verify",
+        "setup": {
+          "move": [
+            "body > button:nth-of-type(1)",
+            3,
+            0
+          ]
+        },
+        "target": {
+          "role": "button",
+          "text": "Show details"
+        }
+      },
+      "kind": "click",
+      "notes": "A 3px move is past the 2px tolerance: refuse, no click sent.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error": "StaleElementError",
+        "message_contains": "wrong element under the cursor"
+      },
+      "id": "hold-click-02-overlay-covers",
+      "input": {
+        "op": "verify",
+        "setup": {
+          "overlay": {
+            "rect": [
+              100,
+              210,
+              60,
+              30
+            ],
+            "text": "toast"
+          }
+        },
+        "target": {
+          "role": "button",
+          "text": "Show details"
+        }
+      },
+      "kind": "click",
+      "notes": "A modal over the centre means the click would land wrong: refuse.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "plan": {
+          "checks": 2,
+          "x": 120.0,
+          "y": 225.0
+        }
+      },
+      "id": "hold-click-03-descendant-probe",
+      "input": {
+        "element": {
+          "attrs": {},
+          "path": "body > button:nth-of-type(1)",
+          "rect": [
+            40,
+            200,
+            160,
+            50
+          ],
+          "role": "button",
+          "tag": "button",
+          "text": "X"
+        },
+        "op": "verify_stub",
+        "probe": {
+          "path": "body > button:nth-of-type(1) > span:nth-of-type(1)",
+          "tag": "span",
+          "text": "icon"
+        },
+        "requery": [
+          40,
+          200,
+          160,
+          50
+        ]
+      },
+      "kind": "click",
+      "notes": "A click on a child span still lands on the button: allowed.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error": "StaleElementError",
+        "message_contains": "nothing under the cursor"
+      },
+      "id": "hold-click-04-probe-none",
+      "input": {
+        "element": {
+          "attrs": {},
+          "path": "body > button:nth-of-type(1)",
+          "rect": [
+            40,
+            200,
+            160,
+            50
+          ],
+          "role": "button",
+          "tag": "button",
+          "text": "X"
+        },
+        "op": "verify_stub",
+        "probe": null,
+        "requery": [
+          40,
+          200,
+          160,
+          50
+        ]
+      },
+      "kind": "click",
+      "notes": "Nothing under the cursor: the page may have scrolled away.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "bbox": null,
+        "changed": false,
+        "changed_pixels": 0,
+        "changed_ratio": 0.0,
+        "hash_distance": 0
+      },
+      "id": "dev-diff-01-identical",
+      "input": {
+        "a": {
+          "h": 10,
+          "pixels": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 10
+        },
+        "b": {
+          "h": 10,
+          "pixels": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 10
+        },
+        "op": "diff"
+      },
+      "kind": "diff",
+      "notes": "Identical screenshots: no diff at all.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "bbox": [
+          7,
+          3,
+          7,
+          3
+        ],
+        "changed": true,
+        "changed_pixels": 1,
+        "changed_ratio": 0.01
+      },
+      "id": "dev-diff-02-one-pixel",
+      "input": {
+        "a": {
+          "h": 10,
+          "pixels": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 10
+        },
+        "b": {
+          "h": 10,
+          "pixels": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 10
+        },
+        "op": "diff"
+      },
+      "kind": "diff",
+      "notes": "One black pixel at (7,3) in a 10x10 white page.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "changed_pixels": 0
+      },
+      "id": "dev-diff-03-threshold-12",
+      "input": {
+        "a": {
+          "h": 2,
+          "pixels": [
+            [
+              100,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "w": 2
+        },
+        "b": {
+          "h": 2,
+          "pixels": [
+            [
+              112,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "w": 2
+        },
+        "op": "diff"
+      },
+      "kind": "diff",
+      "notes": "A 12-level difference is noise, not a change (strictly greater).",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "changed": true,
+        "changed_pixels": 4,
+        "changed_ratio": 1.0,
+        "hash_distance": 25
+      },
+      "id": "dev-diff-04-all-change",
+      "input": {
+        "a": {
+          "h": 2,
+          "pixels": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 2
+        },
+        "b": {
+          "h": 2,
+          "pixels": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "w": 2
+        },
+        "op": "diff"
+      },
+      "kind": "diff",
+      "notes": "White to black: everything changed. The 2x2 downsample leaves empty cells valued 0, so white hashes to 25 bits set and black to 0.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "bbox": [
+          0,
+          0,
+          3,
+          7
+        ],
+        "changed": true,
+        "changed_pixels": 32,
+        "changed_ratio": 0.5,
+        "hash_distance": 32
+      },
+      "id": "dev-diff-05-half-split",
+      "input": {
+        "a": {
+          "h": 8,
+          "pixels": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 8
+        },
+        "b": {
+          "h": 8,
+          "pixels": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 8
+        },
+        "op": "diff"
+      },
+      "kind": "diff",
+      "notes": "Left half black vs all white: 32 pixels, hash distance 32.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "changed_pixels": 1,
+        "changed_ratio": 0.0625
+      },
+      "id": "dev-diff-06-min-ratio",
+      "input": {
+        "a": {
+          "h": 4,
+          "pixels": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 4
+        },
+        "b": {
+          "h": 4,
+          "pixels": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 4
+        },
+        "kwargs": {
+          "min_changed_ratio": 0.1
+        },
+        "op": "diff"
+      },
+      "kind": "diff",
+      "notes": "One pixel in 16 is below a 0.1 minimum ratio: not changed.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "DiffError",
+        "message_contains": "screenshot sizes differ"
+      },
+      "id": "dev-diff-07-size-mismatch",
+      "input": {
+        "a": {
+          "h": 2,
+          "pixels": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 2
+        },
+        "b": {
+          "h": 3,
+          "pixels": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 3
+        },
+        "op": "diff"
+      },
+      "kind": "diff",
+      "notes": "Different viewport sizes mid-run is an error, not a diff.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "height": 1,
+        "pixels": [
+          [
+            77,
+            77,
+            77
+          ],
+          [
+            200,
+            200,
+            200
+          ]
+        ],
+        "width": 2
+      },
+      "id": "dev-diff-08-grey-decode",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAAAAADRSSBWAAAAC0lEQVR4nGPwPQEAAWUBFnBdsTEAAAAASUVORK5CYII="
+      },
+      "kind": "diff",
+      "notes": "Grey PNG expands to RGB triplets.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "height": 1,
+        "pixels": [
+          [
+            255,
+            0,
+            0
+          ],
+          [
+            0,
+            255,
+            0
+          ]
+        ],
+        "width": 2
+      },
+      "id": "dev-diff-09-palette-decode",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAMAAADD/I+4AAAABlBMVEX/AAAA/wDSh+9xAAAAC0lEQVR4nGNgYAQAAAQAAr96P0oAAAAASUVORK5CYII="
+      },
+      "kind": "diff",
+      "notes": "Palette indices resolve through the PLTE chunk.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "height": 1,
+        "pixels": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            0,
+            0,
+            255
+          ]
+        ],
+        "width": 2
+      },
+      "id": "dev-diff-10-rgba-decode",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAD0lEQVR4nGP4zwAC//8DAAr+Av5fLYI1AAAAAElFTkSuQmCC"
+      },
+      "kind": "diff",
+      "notes": "Transparent red over white is white; opaque blue is blue.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "height": 1,
+        "pixels": [
+          [
+            10,
+            20,
+            30
+          ],
+          [
+            15,
+            25,
+            35
+          ],
+          [
+            20,
+            30,
+            40
+          ]
+        ],
+        "width": 3
+      },
+      "id": "dev-diff-11-sub-filter",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAMAAAABCAIAAACUgoPjAAAADklEQVR4nGPkEpFjBQMAAkkAXNMLZLsAAAAASUVORK5CYII="
+      },
+      "kind": "diff",
+      "notes": "Sub-filtered row reconstructs by adding the left neighbour.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "height": 2,
+        "pixels": [
+          [
+            10,
+            20,
+            30
+          ],
+          [
+            15,
+            25,
+            35
+          ]
+        ],
+        "width": 1
+      },
+      "id": "dev-diff-12-up-filter",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAIAAAAW4yFwAAAAEElEQVR4nGPgEpFjYmVlBQABggBO3a9GCwAAAABJRU5ErkJggg=="
+      },
+      "kind": "diff",
+      "notes": "Up-filtered row adds the row above.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "height": 2,
+        "pixels": [
+          [
+            100,
+            100,
+            100
+          ],
+          [
+            60,
+            60,
+            60
+          ]
+        ],
+        "width": 1
+      },
+      "id": "dev-diff-13-average-filter",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAIAAAAW4yFwAAAAEElEQVR4nGNISUlh5uLiAgAHWAFO5qU7egAAAABJRU5ErkJggg=="
+      },
+      "kind": "diff",
+      "notes": "Average filter predicts (left + above) / 2; left is 0 here.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "DiffError",
+        "message_contains": "palette PNG without PLTE"
+      },
+      "id": "dev-diff-14-palette-no-plte",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAMAAADD/I+4AAAAC0lEQVR4nGNgYAQAAAQAAr96P0oAAAAASUVORK5CYII="
+      },
+      "kind": "diff",
+      "notes": "A palette PNG with no PLTE chunk is rejected.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "DiffError",
+        "message_contains": "bit depth 16 not supported"
+      },
+      "id": "dev-diff-15-bit-depth",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABEAIAAAAr0DSeAAAAC0lEQVR4nGNgAAMAAAcAAbKGrPQAAAAASUVORK5CYII="
+      },
+      "kind": "diff",
+      "notes": "Only 8-bit PNGs are supported.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "DiffError",
+        "message_contains": "truncated PNG chunk header"
+      },
+      "id": "dev-diff-16-truncated-header",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAA=="
+      },
+      "kind": "diff",
+      "notes": "Two bytes after the signature is not a chunk header.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "DiffError",
+        "message_contains": "rgb length does not match"
+      },
+      "id": "dev-diff-17-encode-length",
+      "input": {
+        "height": 2,
+        "op": "encode_error",
+        "rgb": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "width": 2
+      },
+      "kind": "diff",
+      "notes": "encode_png refuses RGB data of the wrong length.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "pixel": [
+          200,
+          100,
+          50
+        ],
+        "sha256": "3a4d36d2d40880a3"
+      },
+      "id": "dev-diff-18-pixel-sha",
+      "input": {
+        "at": [
+          1,
+          0
+        ],
+        "image": {
+          "h": 1,
+          "pixels": [
+            [
+              10,
+              20,
+              30
+            ],
+            [
+              200,
+              100,
+              50
+            ]
+          ],
+          "w": 2
+        },
+        "op": "pixel_sha"
+      },
+      "kind": "diff",
+      "notes": "Pixel access and the short RGB hash.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "bbox": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "changed": true,
+        "changed_pixels": 1,
+        "changed_ratio": 0.25
+      },
+      "id": "hold-diff-01-threshold-13",
+      "input": {
+        "a": {
+          "h": 2,
+          "pixels": [
+            [
+              100,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "w": 2
+        },
+        "b": {
+          "h": 2,
+          "pixels": [
+            [
+              113,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "w": 2
+        },
+        "op": "diff"
+      },
+      "kind": "diff",
+      "notes": "A 13-level difference is a real change.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "bbox": [
+          0,
+          0,
+          7,
+          7
+        ],
+        "changed": true,
+        "changed_pixels": 64,
+        "changed_ratio": 1.0,
+        "hash_distance": 64
+      },
+      "id": "hold-diff-02-checkerboard",
+      "input": {
+        "a": {
+          "h": 8,
+          "pixels": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "w": 8
+        },
+        "b": {
+          "h": 8,
+          "pixels": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "w": 8
+        },
+        "op": "diff"
+      },
+      "kind": "diff",
+      "notes": "Inverted checkerboard: every pixel changed, hashes complementary.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "height": 1,
+        "pixels": [
+          [
+            177,
+            177,
+            177
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "width": 2
+      },
+      "id": "hold-diff-03-grey-alpha",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAQAAABeK7cBAAAADUlEQVR4nGNIafj/HwAGEgLjAoqiHwAAAABJRU5ErkJggg=="
+      },
+      "kind": "diff",
+      "notes": "Grey+alpha composites on white: (100*128 + 255*127) // 255 = 177.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "height": 2,
+        "pixels": [
+          [
+            100,
+            100,
+            100
+          ],
+          [
+            100,
+            100,
+            100
+          ],
+          [
+            110,
+            110,
+            110
+          ],
+          [
+            120,
+            120,
+            120
+          ]
+        ],
+        "width": 2
+      },
+      "id": "hold-diff-04-paeth-filter",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAD0lEQVR4nGNIAQMWLjAAABmYAplpUSSPAAAAAElFTkSuQmCC"
+      },
+      "kind": "diff",
+      "notes": "Paeth filter picks the best predictor per pixel.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error": "DiffError",
+        "message_contains": "interlaced PNG not supported"
+      },
+      "id": "hold-diff-05-interlaced",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAGK06rlAAAAC0lEQVR4nGNgQAYAAA4AAamRc7EAAAAASUVORK5CYII="
+      },
+      "kind": "diff",
+      "notes": "Interlaced PNGs are rejected.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error": "DiffError",
+        "message_contains": "colour type 1 not supported"
+      },
+      "id": "hold-diff-06-colour-type",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAEAAABp9UczAAAAC0lEQVR4nGNgYAAAAAMAAbitOmMAAAAASUVORK5CYII="
+      },
+      "kind": "diff",
+      "notes": "Colour type 1 is not a PNG colour type the codec knows.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error": "DiffError",
+        "message_contains": "not a PNG file"
+      },
+      "id": "hold-diff-07-bad-signature",
+      "input": {
+        "op": "decode",
+        "png_b64": "ZGVmaW5pdGVseSBub3QgYSBwbmc="
+      },
+      "kind": "diff",
+      "notes": "Non-PNG bytes are rejected on the signature.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error": "DiffError",
+        "message_contains": "IDAT decompression failed"
+      },
+      "id": "hold-diff-08-corrupt-idat",
+      "input": {
+        "op": "decode",
+        "png_b64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAABElEQVQAAQIDQN6+CAAAAABJRU5ErkJggg=="
+      },
+      "kind": "diff",
+      "notes": "Garbage IDAT bytes fail zlib decompression.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "found": {
+          "tag": "button",
+          "text": "Show details"
+        },
+        "ok": true
+      },
+      "id": "dev-val-01-element-found",
+      "input": {
+        "op": "expect_element",
+        "role": "button",
+        "text": "Show details"
+      },
+      "kind": "validate",
+      "notes": "The expected button is on the page.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "VerificationError",
+        "evidence_keys": [
+          "criteria",
+          "elements",
+          "snapshot_excerpt",
+          "url"
+        ],
+        "message_contains": "no element matches"
+      },
+      "id": "dev-val-02-element-missing-evidence",
+      "input": {
+        "op": "expect_element",
+        "role": "button",
+        "text": "No such button"
+      },
+      "kind": "validate",
+      "notes": "A missing element raises with evidence attached.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "ok": true
+      },
+      "id": "dev-val-03-text-present",
+      "input": {
+        "op": "expect_text",
+        "text": "GUI Agent Test Page"
+      },
+      "kind": "validate",
+      "notes": "The page title text is present.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "ok": true
+      },
+      "id": "dev-val-04-absent-ok",
+      "input": {
+        "op": "expect_absent",
+        "role": "region",
+        "text": "Details for"
+      },
+      "kind": "validate",
+      "notes": "The details panel is hidden, so it is absent.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "ok": true
+      },
+      "id": "dev-val-05-value-match",
+      "input": {
+        "op": "expect_value",
+        "path": "body > input:nth-of-type(1)",
+        "value": ""
+      },
+      "kind": "validate",
+      "notes": "The empty name field holds the empty value.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "VerificationError",
+        "message_contains": "typing did not land"
+      },
+      "id": "dev-val-06-value-mismatch",
+      "input": {
+        "op": "expect_value",
+        "path": "body > input:nth-of-type(1)",
+        "value": "Ada"
+      },
+      "kind": "validate",
+      "notes": "A value that does not match means the typing did not land.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "VerificationError"
+      },
+      "id": "dev-val-07-hidden-visible-true",
+      "input": {
+        "op": "expect_element",
+        "role": "region",
+        "visible_only": true
+      },
+      "kind": "validate",
+      "notes": "A hidden region is not found with visible_only=True.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error": "VerificationError",
+        "message_contains": "not found on the page"
+      },
+      "id": "hold-val-01-text-absent",
+      "input": {
+        "op": "expect_text",
+        "text": "banana"
+      },
+      "kind": "validate",
+      "notes": "Absent text raises with the text in the message.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error": "VerificationError",
+        "message_contains": "still present"
+      },
+      "id": "hold-val-02-absent-present",
+      "input": {
+        "op": "expect_absent",
+        "role": "button",
+        "text": "Show details"
+      },
+      "kind": "validate",
+      "notes": "A present element fails an absence check.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "found": {
+          "tag": "div",
+          "text": ""
+        },
+        "ok": true
+      },
+      "id": "hold-val-03-hidden-visible-false",
+      "input": {
+        "op": "expect_element",
+        "role": "region",
+        "visible_only": false
+      },
+      "kind": "validate",
+      "notes": "visible_only=False finds the hidden panel (empty text).",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "status": "completed",
+        "step_statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "steps": 10,
+        "text_present": true,
+        "typed": [
+          "Ada Lovelace"
+        ]
+      },
+      "id": "dev-run-01-demo-plan",
+      "input": {
+        "check_text": "Details for Ada Lovelace",
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "screenshot",
+            "name": "before"
+          },
+          {
+            "action": "find",
+            "as": "name_field",
+            "name": "Name",
+            "role": "textbox"
+          },
+          {
+            "action": "type",
+            "target": "name_field",
+            "text": "Ada Lovelace"
+          },
+          {
+            "action": "find",
+            "as": "show_btn",
+            "role": "button",
+            "text": "Show details"
+          },
+          {
+            "action": "click",
+            "target": "show_btn"
+          },
+          {
+            "action": "wait_for",
+            "text": "Details visible.",
+            "timeout": 5
+          },
+          {
+            "action": "verify",
+            "text": "Details for Ada Lovelace"
+          },
+          {
+            "action": "screenshot",
+            "name": "after"
+          },
+          {
+            "action": "diff",
+            "after": "after",
+            "before": "before",
+            "expect": "changed"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "The demo plan end to end: type, click, verify, diff changed.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "status": "completed",
+        "steps": 2
+      },
+      "id": "dev-run-02-click-expect-met",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "click",
+            "expect": {
+              "text": "Details visible."
+            },
+            "role": "button",
+            "text": "Show details"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "Post-click expectation checked on the fresh snapshot.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "status": "completed",
+        "steps": 2
+      },
+      "id": "dev-run-03-verify-absent-ok",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "verify_absent",
+            "text": "Details for"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "The panel is hidden at the start, so absence verifies.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "status": "completed",
+        "steps": 2
+      },
+      "id": "dev-run-04-wait-for-present",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "wait_for",
+            "text": "GUI Agent Test Page",
+            "timeout": 5
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "wait_for returns at once when the element is already there.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "status": "completed",
+        "steps": 4
+      },
+      "id": "dev-run-05-diff-unchanged-ok",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "screenshot",
+            "name": "a"
+          },
+          {
+            "action": "screenshot",
+            "name": "b"
+          },
+          {
+            "action": "diff",
+            "after": "b",
+            "before": "a",
+            "expect": "unchanged"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "Two screenshots with no action between them are unchanged.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "status": "completed",
+        "steps": 4
+      },
+      "id": "dev-run-06-click-reset",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "click",
+            "role": "button",
+            "text": "Show details"
+          },
+          {
+            "action": "click",
+            "role": "button",
+            "text": "Reset"
+          },
+          {
+            "action": "verify_absent",
+            "text": "Details for"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "Reset hides the panel again; absence verifies after.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "status": "completed",
+        "steps": 0
+      },
+      "id": "dev-run-07-empty-plan",
+      "input": {
+        "plan": []
+      },
+      "kind": "runner",
+      "notes": "An empty plan completes with no steps.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error_contains": "diff needs",
+        "failed_step": 1,
+        "status": "failed"
+      },
+      "id": "dev-run-08-diff-no-shots",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "diff",
+            "after": "b",
+            "before": "a",
+            "expect": "changed"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "Diff without earlier screenshots is a plan error.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error_contains": "unknown action",
+        "failed_step": 0,
+        "status": "failed"
+      },
+      "id": "dev-run-09-unknown-action",
+      "input": {
+        "plan": [
+          {
+            "action": "teleport",
+            "url": "http://x/"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "An unknown action fails its step.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "error_contains": "unknown target",
+        "failed_step": 0,
+        "status": "failed"
+      },
+      "id": "dev-run-10-unknown-target",
+      "input": {
+        "plan": [
+          {
+            "action": "click",
+            "target": "never_bound"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "A click on an unbound name fails its step.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "failed_step": 1,
+        "status": "failed"
+      },
+      "id": "dev-run-11-click-missing",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "click",
+            "role": "button",
+            "text": "No such button"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "Clicking a missing element fails the run.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "failed_step": 2,
+        "status": "failed"
+      },
+      "id": "dev-run-12-verify-absent-after-show",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "click",
+            "role": "button",
+            "text": "Show details"
+          },
+          {
+            "action": "verify_absent",
+            "text": "Details for"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "After showing, the panel text is present: absence fails.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "failed_step": 1,
+        "status": "failed"
+      },
+      "id": "hold-run-01-click-expect-unmet",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "click",
+            "expect": {
+              "text": "This never appears"
+            },
+            "role": "button",
+            "text": "Show details"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "A click whose post-click expectation is unmet fails the run.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "failed_step": 1,
+        "status": "failed",
+        "steps": 2,
+        "typed": []
+      },
+      "id": "hold-run-02-verify-stops-run",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "verify",
+            "text": "This text is not on the page"
+          },
+          {
+            "action": "find",
+            "as": "name_field",
+            "name": "Name",
+            "role": "textbox"
+          },
+          {
+            "action": "type",
+            "target": "name_field",
+            "text": "SHOULD NOT"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "A failed verification stops the run: later steps never execute.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error_contains": "timed out",
+        "failed_step": 1,
+        "status": "failed"
+      },
+      "id": "hold-run-03-wait-for-timeout",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "wait_for",
+            "text": "Never appears",
+            "timeout": 0.2
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "wait_for gives up after its timeout and fails the run.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error_contains": "page changed",
+        "failed_step": 9,
+        "status": "failed"
+      },
+      "id": "hold-run-04-diff-unchanged-after-change",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "screenshot",
+            "name": "before"
+          },
+          {
+            "action": "find",
+            "as": "name_field",
+            "name": "Name",
+            "role": "textbox"
+          },
+          {
+            "action": "type",
+            "target": "name_field",
+            "text": "Ada Lovelace"
+          },
+          {
+            "action": "find",
+            "as": "show_btn",
+            "role": "button",
+            "text": "Show details"
+          },
+          {
+            "action": "click",
+            "target": "show_btn"
+          },
+          {
+            "action": "wait_for",
+            "text": "Details visible.",
+            "timeout": 5
+          },
+          {
+            "action": "verify",
+            "text": "Details for Ada Lovelace"
+          },
+          {
+            "action": "screenshot",
+            "name": "after"
+          },
+          {
+            "action": "diff",
+            "after": "after",
+            "before": "before",
+            "expect": "unchanged"
+          }
+        ]
+      },
+      "kind": "runner",
+      "notes": "The demo plan changed the page, so 'unchanged' is wrong.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error_contains": "moved",
+        "failed_step": 1,
+        "status": "failed"
+      },
+      "id": "hold-run-05-click-moved-stale",
+      "input": {
+        "plan": [
+          {
+            "action": "goto",
+            "url": "http://127.0.0.1:1/test_page.html"
+          },
+          {
+            "action": "click",
+            "role": "button",
+            "text": "Show details"
+          }
+        ],
+        "setup": {
+          "move": [
+            "body > button:nth-of-type(1)",
+            30,
+            0
+          ]
+        }
+      },
+      "kind": "runner",
+      "notes": "A button that moved 30px before the click is stale: run fails.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error": "PlanError"
+      },
+      "id": "hold-run-06-plan-not-list",
+      "input": {
+        "plan": {
+          "action": "goto"
+        }
+      },
+      "kind": "runner",
+      "notes": "A plan that is not a list raises PlanError.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "element_count": 6,
+        "goto": {
+          "title": "GUI Agent Test Page",
+          "url": "http://127.0.0.1:1/test_page.html"
+        },
+        "snapshot_title": "GUI Agent Test Page",
+        "snapshot_url": "http://127.0.0.1:1/test_page.html"
+      },
+      "id": "dev-bro-01-goto-snapshot",
+      "input": {
+        "op": "goto_snapshot",
+        "url": "http://127.0.0.1:1/test_page.html"
+      },
+      "kind": "browser",
+      "notes": "goto returns url and title; the snapshot carries both plus 6 elements.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "id_query": [
+          {
+            "tag": "button",
+            "text": "Show details"
+          }
+        ],
+        "tag_query": [
+          "Show details",
+          "Reset"
+        ]
+      },
+      "id": "dev-bro-02-query",
+      "input": {
+        "op": "query"
+      },
+      "kind": "browser",
+      "notes": "query by #id finds one; query by tag finds both buttons.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "height": 40,
+        "pixel_0_0": [
+          255,
+          255,
+          255
+        ],
+        "width": 64
+      },
+      "id": "dev-bro-03-screenshot",
+      "input": {
+        "op": "screenshot"
+      },
+      "kind": "browser",
+      "notes": "A fresh screenshot is a 64x40 white PNG.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "clicks": [
+          [
+            120.0,
+            225.0
+          ]
+        ],
+        "closed": true,
+        "probe_outside": null,
+        "requery_missing": null,
+        "typed": [
+          "Ada"
+        ]
+      },
+      "id": "hold-bro-01-contract",
+      "input": {
+        "op": "contract"
+      },
+      "kind": "browser",
+      "notes": "requery/probe return None off-page; clicks and typing are recorded; close shuts the browser down.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "error": "TypeError"
+      },
+      "id": "hold-bro-02-abc",
+      "input": {
+        "op": "abc"
+      },
+      "kind": "browser",
+      "notes": "The Browser interface cannot be instantiated directly.",
+      "split": "holdout"
+    },
+    {
+      "expected": {
+        "exit_code": 2
+      },
+      "id": "dev-cli-01-missing-plan",
+      "input": {
+        "cli": {
+          "args": [
+            "run",
+            "no-such-plan.json"
+          ]
+        }
+      },
+      "kind": "cli",
+      "notes": "A missing plan file exits 2.",
+      "split": "dev"
+    },
+    {
+      "expected": {
+        "exit_code": 2
+      },
+      "id": "hold-cli-01-non-list-plan",
+      "input": {
+        "cli": {
+          "args": [
+            "run",
+            "$TMPFILE"
+          ],
+          "tmpfile_content": "{\"not\": \"a list\"}"
+        }
+      },
+      "kind": "cli",
+      "notes": "A plan file that is not a JSON list exits 2.",
+      "split": "holdout"
+    }
+  ],
+  "version": "1"
+}
